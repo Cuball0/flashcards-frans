@@ -270,37 +270,6 @@ surmonter ses peurs | zijn angsten overwinnen | Afin d’avoir plus de confiance
 tisser des liens | banden smeden | Pour avoir quelques bons amis, il est important de tisser des liens.
 à tous les coups | bij elke gelegenheid, telkens | Essayez d’être poli à tous les coups. C’est une valeur si précieuse !`,
 
-"La musique (p. 77)": `un son | een klank |
-un morceau | een stuk, een nummer |
-une chanson | een lied |
-la saison estivale (avec les festivals) | het zomerseizoen (met de festivals) |
-un mélange | een mix, een mengeling |
-un genre/style musical | een muziekgenre/-stijl |
-chanter | zingen |
-se détendre | zich ontspannen |
-se différencier | zich onderscheiden |
-les artistes | de artiesten |
-une icône | een icoon |
-un chanteur, une chanteuse | een zanger, een zangeres |
-un groupe | een groep, een band |
-les instruments (m.) de musique | de muziekinstrumenten |
-jouer de la flute à bec / traversière | blokfluit / dwarsfluit spelen |
-jouer de la clarinette | klarinet spelen |
-jouer de l’accordéon (m.) | accordeon spelen |
-jouer du basson | fagot spelen |
-jouer du hautbois | hobo spelen |
-les cuivres (m.) | de koperblazers |
-jouer du saxophone | saxofoon spelen |
-jouer de la trompette | trompet spelen |
-jouer du trombone | trombone spelen |
-jouer du violon (alto) | viool (altviool) spelen |
-jouer du violoncelle | cello spelen |
-jouer de la contrebasse | contrabas spelen |
-jouer de la guitare (électrique/sèche) | (elektrische/akoestische) gitaar spelen |
-jouer du piano | piano spelen |
-jouer de la harpe | harp spelen |
-jouer de la batterie | drums spelen |`,
-
 "Défi 2 · Mission 1": `un accroissement | een toename | Il y a un accroissement du nombre de jeunes qui accèdent au marché du travail sans diplôme.
 un attentat (terroriste) | een (terroristische) aanslag | Ma mère sait encore très bien où elle était pendant les attentats terroristes de 2016 à Bruxelles.
 l’autonomie (f.) | de zelfstandigheid, de autonomie | Dans cette famille, les parents donnent beaucoup d’autonomie à leurs enfants.
@@ -367,7 +336,6 @@ const CATS = {
   "Défi 1 · Mission 1": [["Noms",18],["Adjectifs",7],["Verbes",9],["Expressions",8]],
   "Défi 1 · Mission 2": [["Noms",10],["Verbes",6],["Expressions",4]],
   "Défi 1 · Mission 3": [["Noms",7],["Adjectifs",6],["Verbes",4],["Expressions",9],["Autres",1]],
-  "La musique (p. 77)": [["Muziek",30]],
   "Défi 2 · Mission 1": [["Noms",22],["Adjectifs",6],["Verbes",13],["Expressions",11],["Autres",7]]
 };
 const CARDS = [];
@@ -380,8 +348,8 @@ for (const [sec, text] of Object.entries(RAW)) {
   });
 }
 const SECS = Object.keys(RAW);
-const CATLIST = ["Noms","Adjectifs","Verbes","Expressions","Autres","Muziek"].filter(c => CARDS.some(x => x.cat === c));
-const CATNAME = { Noms:"Zelfstandige naamwoorden", Adjectifs:"Bijvoeglijke naamwoorden", Verbes:"Werkwoorden", Expressions:"Uitdrukkingen", Autres:"Andere", Muziek:"Muziek (p. 77)" };
+const CATLIST = ["Noms","Adjectifs","Verbes","Expressions","Autres"].filter(c => CARDS.some(x => x.cat === c));
+const CATNAME = { Noms:"Zelfstandige naamwoorden", Adjectifs:"Bijvoeglijke naamwoorden", Verbes:"Werkwoorden", Expressions:"Uitdrukkingen", Autres:"Andere" };
 
 const $ = id => document.getElementById(id);
 const key = c => c.fr + "|" + c.nl;
@@ -478,7 +446,6 @@ function show() {
   $("barfill").style.width = ((i + 1) / deck.length * 100) + "%";
   hb.disabled = false;
   paintHard();
-  $("note").textContent = c.sec.startsWith("La musique") ? "Op deze pagina staan geen vertalingen en zinnen in het boek; de vertalingen zijn aangevuld." : "";
 }
 function paintHard() {
   if (!deck.length) return;
